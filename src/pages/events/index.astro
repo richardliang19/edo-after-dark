@@ -63,10 +63,10 @@ const friends = [
   .events { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 2px; }
   .ev { background: var(--ink-2); padding: 30px; }
   .ev h3 { font-size: 26px; margin: 12px 0 8px; }
-  .ev p { color: var(--paper-2); font-size: 15px; }
+  .ev p { color: var(--paper-2); font-size: var(--text-body); }
   .ev { display: flex; flex-direction: column; align-items: flex-start; }
   .ev p { flex: 1; }
-  .event-start { background: none; color: var(--gold); border: 1px solid var(--line); font: 14px var(--serif); text-align: left; padding: 11px 16px; margin-top: 22px; cursor: pointer; }
+  .event-start { background: none; color: var(--gold); border: 1px solid var(--line); font: var(--text-ui) var(--serif); text-align: left; padding: 11px 16px; margin-top: 22px; cursor: pointer; }
   .event-start:hover { border-color: var(--gold); }
   .event-start:disabled { opacity: .45; cursor: default; }
   .event-start[aria-expanded="true"] { background: var(--paper); color: var(--ink); }
@@ -75,11 +75,11 @@ const friends = [
   .news li { display: grid; grid-template-columns: 140px 1fr; gap: 24px; padding: 22px 0; border-top: 1px solid var(--line); }
   .news time { color: var(--gold); font-size: 18px; }
   .news h3 { font-size: 20px; }
-  .news p { color: var(--paper-2); font-size: 15px; }
+  .news p { color: var(--paper-2); font-size: var(--text-body); }
   .friends li { border-top: 1px solid var(--line); }
   .friends a { display: flex; justify-content: space-between; gap: 20px; padding: 18px 0; text-decoration: none; flex-wrap: wrap; }
   .friends strong { font-family: var(--serif-display); font-weight: 400; font-size: 20px; }
-  .friends span { color: var(--mute); font-size: 14px; }
+  .friends span { color: var(--mute); font-size: var(--text-ui); }
   .friends a:hover strong { color: var(--gold); }
   @media (max-width: 700px) { .news li { grid-template-columns: 1fr; gap: 4px; } }
 </style>

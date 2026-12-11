@@ -103,7 +103,7 @@ const stations = times.map((t) => ({
   .hud { position: fixed; top: calc(var(--nav-h) + 12px); left: 50%; transform: translateX(-50%); z-index: 30; text-align: center; pointer-events: none; background: rgba(7,9,26,.72); padding: 8px 18px; transition: opacity .4s; }
   .hud.idle { opacity: 0; }
   .now strong { display: block; font-size: 44px; line-height: 1; color: var(--gold); font-weight: 400; }
-  .now span { font-size: 13px; letter-spacing: 0.2em; color: rgba(239, 230, 210, 0.75); }
+  .now span { font-size: var(--text-ui); letter-spacing: 0.2em; color: rgba(239, 230, 210, 0.75); }
   .ticks { position: fixed; left: 50%; bottom: 22px; transform: translateX(-50%); z-index: 30; display: flex; gap: 6px; }
   .ticks i { display: block; width: 30px; height: 2px; background: rgba(239, 230, 210, 0.25); transition: background 0.4s; }
   .ticks :global(i.on) { background: var(--gold); }
@@ -115,8 +115,8 @@ const stations = times.map((t) => ({
   .panel { flex: 0 0 auto; min-height: 100svh; scroll-snap-align: start; position: relative; display: flex; align-items: center; }
   .intro { width: 100vw; justify-content: center; gap: 6vw; }
   .intro h1 { writing-mode: vertical-rl; font-size: clamp(48px, min(8vw, 11vh), 110px); letter-spacing: 0.1em; }
-  .intro .lead { writing-mode: vertical-rl; font-size: 17px; letter-spacing: 0.25em; line-height: 2.4; max-height: 62vh; }
-  .intro .go { margin-top: 10px; font-size: 13px; letter-spacing: 0.25em; color: rgba(239, 230, 210, 0.7); }
+  .intro .lead { writing-mode: vertical-rl; font-size: var(--text-body); letter-spacing: 0.25em; line-height: 2.4; max-height: 62vh; }
+  .intro .go { margin-top: 10px; font-size: var(--text-ui); letter-spacing: 0.25em; color: rgba(239, 230, 210, 0.7); }
   .station { padding: 0 5vw 0 4vw; gap: 3vw; }
   .big { position: absolute; top: 10vh; left: 2vw; font-size: clamp(90px, 16vw, 230px); line-height: 1; color: transparent; -webkit-text-stroke: 1px rgba(239, 230, 210, 0.28); pointer-events: none; }
   figure { position: relative; height: 64vh; background: #e9dfc8; padding: 14px 14px 40px; box-shadow: 0 30px 60px -20px rgba(0, 0, 0, 0.6); flex: 0 0 auto; }
@@ -127,14 +127,14 @@ const stations = times.map((t) => ({
   figure.empty { aspect-ratio: 66/100; }
   figure.empty { display: flex; align-items: center; justify-content: center; background: rgba(239, 230, 210, 0.08); border: 1px dashed rgba(239, 230, 210, 0.45); box-shadow: none; }
   figure.empty::before { display: none; }
-  figure.empty span { writing-mode: vertical-rl; letter-spacing: 0.3em; font-size: 14px; color: rgba(239, 230, 210, 0.7); }
+  figure.empty span { writing-mode: vertical-rl; letter-spacing: 0.3em; font-size: var(--text-ui); color: rgba(239, 230, 210, 0.7); }
   .cap { writing-mode: vertical-rl; display: flex; flex-direction: column; gap: 18px; height: 64vh; }
   .cap h2 { font-size: clamp(26px, 2.8vw, 36px); }
   .cap h2 a { text-decoration: none; }
   .cap h2 a:hover { color: var(--gold); }
-  .cap .loc { font-size: 13px; letter-spacing: 0.2em; color: var(--gold); }
-  .cap p { font-size: 15px; line-height: 2.1; letter-spacing: 0.08em; color: rgba(239, 230, 210, 0.88); max-height: 50vh; }
-  .cap .note { font-size: 13px; color: rgba(239, 230, 210, 0.6); }
+  .cap .loc { font-size: var(--text-ui); letter-spacing: 0.2em; color: var(--gold); }
+  .cap p { font-size: var(--text-body); line-height: 2.1; letter-spacing: 0.08em; color: rgba(239, 230, 210, 0.88); max-height: 50vh; }
+  .cap .note { font-size: var(--text-ui); color: rgba(239, 230, 210, 0.6); }
   .parallel { display: flex; flex-direction: column; gap: 12px; align-self: flex-end; margin-bottom: 26vh; width: 240px; }
   .parallel .seal { align-self: flex-start; }
   .pcard { display: flex; gap: 12px; align-items: center; text-decoration: none; background: rgba(7, 9, 26, 0.45); padding: 10px; }
@@ -144,7 +144,7 @@ const stations = times.map((t) => ({
   .end { width: 80vw; justify-content: center; flex-direction: column; text-align: center; gap: 18px; }
   .end h2 { font-size: clamp(32px, 4vw, 52px); }
   .end p { max-width: 620px; padding: 0 24px; color: rgba(239, 230, 210, 0.8); }
-  .end .small { font-size: 13px; }
+  .end .small { font-size: var(--text-ui); }
   @media (max-width: 700px) {
     .station { padding: 0 8vw; }
     figure { height: 54vh; }
@@ -152,13 +152,13 @@ const stations = times.map((t) => ({
     .cap p { display: block; }
     .parallel { width: 180px; margin-bottom: 24vh; }
   }
-  .intro-note { order: -1; align-self: center; width: min(320px, 26vw); margin-bottom: 8vh; font-size: 13px; line-height: 1.9; color: var(--paper); background: rgba(7,9,26,.72); padding: 16px 18px; border-left: 2px solid var(--gold); }
+  .intro-note { order: -1; align-self: center; width: min(320px, 26vw); margin-bottom: 8vh; font-size: var(--text-ui); line-height: 1.9; color: var(--paper); background: rgba(7,9,26,.72); padding: 16px 18px; border-left: 2px solid var(--gold); }
   .intro-note .go { margin-top: 12px; }
   .cap { background: rgba(7,9,26,.76); padding: 16px; }
   .end { background: rgba(7,9,26,.8); }
   .transition { border-right: 1px solid var(--gold); padding-right: 14px; }
   .timeline-controls { position: fixed; right: var(--gutter); bottom: 54px; z-index: 40; display: flex; gap: 10px; }
-  .timeline-controls button { min-height: 44px; padding: 8px 14px; font: 14px var(--serif); color: var(--paper); background: rgba(7,9,26,.9); border: 1px solid var(--gold); cursor: pointer; }
+  .timeline-controls button { min-height: 44px; padding: 8px 14px; font: var(--text-ui) var(--serif); color: var(--paper); background: rgba(7,9,26,.9); border: 1px solid var(--gold); cursor: pointer; }
   .timeline-controls button:disabled { opacity: .4; cursor: default; }
   :global([data-timeline-animated]) .wrap { height: 100vh; overflow: hidden; }
   :global([data-timeline-animated]) .track, :global([data-timeline-animated]) .panel { height: 100%; }
@@ -169,15 +169,15 @@ const stations = times.map((t) => ({
     .panel { width: 100vw; padding: calc(var(--nav-h) + 32px) 24px 100px; flex-direction: column; gap: 18px; align-items: center; justify-content: flex-start; }
     .intro { min-height: 100svh; justify-content: center; }
     .intro h1 { font-size: 48px; }
-    .intro .lead { font-size: 15px; }
+    .intro .lead { font-size: var(--text-body); }
     .intro-note { order: 0; width: auto; margin: 10px 0 0; padding: 16px; }
     .big { position: static; align-self: flex-start; font-size: 44px; color: var(--gold); -webkit-text-stroke: 0; }
     figure { height: 34svh; max-width: 100%; padding: 10px 10px 20px; }
     figure.land { width: 100%; height: auto; }
     .cap { writing-mode: horizontal-tb; display: block; height: auto; width: 100%; }
     .cap h2 { font-size: 26px; margin: 6px 0 12px; }
-    .cap p { display: block; max-height: none; font-size: 15px; line-height: 1.9; letter-spacing: .03em; }
-    .cap .transition { margin-top: 14px; padding: 12px 0 0; border-right: 0; border-top: 1px solid var(--gold); font-size: 14px; }
+    .cap p { display: block; max-height: none; font-size: var(--text-body); line-height: 1.9; letter-spacing: .03em; }
+    .cap .transition { margin-top: 14px; padding: 12px 0 0; border-right: 0; border-top: 1px solid var(--gold); font-size: var(--text-ui); }
     .parallel { width: 100%; align-self: auto; margin: 0; }
     .pcard img { height: 64px; width: 42px; }
     .parallel .seal { white-space: normal; }

@@ -98,16 +98,16 @@ const gates = [
   #embers { position: absolute; inset: 0; pointer-events: none; }
   .title { position: absolute; right: max(5vw, 20px); top: 50%; transform: translateY(-50%); writing-mode: vertical-rl; font-size: clamp(48px, 7.5vw, 104px); line-height: 1.1; letter-spacing: 0.08em; text-shadow: 0 0 30px rgba(0, 0, 0, 0.8); }
   .title span { display: inline-block; }
-  .sub { position: absolute; left: max(5vw, 20px); top: 50%; transform: translateY(-50%); writing-mode: vertical-rl; letter-spacing: 0.3em; color: var(--mute); font-size: clamp(14px, 1.4vw, 18px); }
+  .sub { position: absolute; left: max(5vw, 20px); top: 50%; transform: translateY(-50%); writing-mode: vertical-rl; letter-spacing: 0.3em; color: var(--mute); font-size: clamp(1rem, 1.4vw, 1.25rem); }
   .sub b { color: var(--vermilion-text); font-weight: 400; }
-  .clock { position: absolute; left: var(--gutter); bottom: 28px; color: var(--mute); font-size: 14px; letter-spacing: 0.1em; }
+  .clock { position: absolute; left: var(--gutter); bottom: 28px; color: var(--mute); font-size: var(--text-ui); letter-spacing: 0.1em; }
   .clock strong { display: block; font-size: 46px; font-weight: 400; color: var(--gold); letter-spacing: 0.02em; line-height: 1.1; }
-  .hint { position: absolute; left: 50%; bottom: 24px; transform: translateX(-50%); font-size: 12px; letter-spacing: 0.3em; color: var(--mute); text-align: center; animation: breathe 3s ease-in-out infinite; }
+  .hint { position: absolute; left: 50%; bottom: 24px; transform: translateX(-50%); font-size: var(--text-small); letter-spacing: 0.18em; color: var(--mute); text-align: center; animation: breathe 3s ease-in-out infinite; }
   @keyframes breathe { 50% { opacity: 0.35; } }
 
   .intro { max-width: 760px; margin: 0 auto; padding: 22vh var(--gutter) 12vh; text-align: center; }
   .intro h2 { font-size: clamp(26px, 3.4vw, 42px); margin: 20px 0 26px; line-height: 1.6; }
-  .intro p { color: var(--paper-2); font-size: 17px; line-height: 2.1; }
+  .intro p { color: var(--paper-2); font-size: 1.1875rem; line-height: 2.1; }
   .intro .btn { margin-top: 36px; }
 
   .gates { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 2px; max-width: 1200px; margin: 0 auto 16vh; padding: 0 var(--gutter); }
@@ -116,12 +116,12 @@ const gates = [
   .gate:hover img { filter: brightness(0.75) saturate(1); transform: scale(1.06); }
   .lbl { position: absolute; left: 26px; right: 26px; bottom: 26px; }
   .lbl h3 { font-size: 32px; margin: 10px 0 6px; }
-  .lbl p { font-size: 14px; color: var(--paper-2); line-height: 1.8; }
+  .lbl p { font-size: var(--text-ui); color: var(--paper-2); line-height: 1.8; }
 
   .facts { max-width: 1120px; margin: 0 auto 16vh; padding: 0 var(--gutter); display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
   .fact { padding: 36px 8px; text-align: center; }
   .fact strong { display: block; font-size: 64px; font-weight: 400; color: var(--gold); line-height: 1; }
-  .fact span { color: var(--paper-2); font-size: 14px; }
+  .fact span { color: var(--paper-2); font-size: var(--text-ui); }
 
   .poster-section { max-width: 1120px; margin: 0 auto 18vh; padding: 0 var(--gutter); }
   .poster-heading { border-top: 1px solid var(--line); padding-top: 36px; margin-bottom: 42px; }
@@ -129,32 +129,33 @@ const gates = [
   .poster-layout { display: grid; grid-template-columns: minmax(0, 45fr) minmax(0, 55fr); gap: clamp(32px, 6vw, 76px); align-items: start; }
   .poster-figure { margin: 0; }
   .poster-copy { padding-top: 1rem; }
-  .poster-eyebrow { color: var(--gold); font: 14px var(--numeral); letter-spacing: .14em; }
+  .poster-eyebrow { color: var(--gold); font: var(--text-ui) var(--numeral); letter-spacing: .14em; }
   .poster-eyebrow span { color: var(--vermilion-text); }
   .poster-copy h3 { margin: 22px 0 20px; font-size: clamp(25px, 3vw, 38px); line-height: 1.55; }
-  .poster-lead { max-width: 34em; color: var(--paper-2); font-size: 16px; }
+  .poster-lead { max-width: 34em; color: var(--paper-2); font-size: var(--text-body); }
   .poster-concepts { margin-top: 38px; }
   .poster-concepts > div { display: grid; grid-template-columns: 36px minmax(0, 1fr); gap: 18px; padding: 20px 0; border-top: 1px solid var(--line); }
   .poster-concepts .seal { justify-self: start; align-self: start; }
   .poster-concepts h4 { font-family: var(--serif-display); font-weight: 400; font-size: 20px; color: var(--paper); }
-  .poster-concepts p { color: var(--paper-2); font-size: 15px; margin-top: 5px; }
-  .poster-credit-web { color: var(--mute); font-size: 13px; line-height: 1.8; margin-top: 24px; }
+  .poster-concepts p { color: var(--paper-2); font-size: var(--text-body); margin-top: 5px; }
+  .poster-credit-web { color: var(--mute); font-size: var(--text-small); line-height: 1.8; margin-top: 24px; }
   .poster-credit-web a { color: var(--paper-2); }
   .poster-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px; }
   .news { max-width: 1120px; margin: 0 auto 16vh; padding: 0 var(--gutter); }
   .news-head { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 20px; }
   .news-head h2 { font-size: 32px; }
-  .news-head a { color: var(--paper-2); font-size: 14px; text-decoration: none; }
+  .news-head a { color: var(--paper-2); font-size: var(--text-ui); text-decoration: none; }
   .news ul { list-style: none; }
   .news li { display: grid; grid-template-columns: 140px 1fr; gap: 24px; padding: 22px 0; border-top: 1px solid var(--line); }
   .news time { color: var(--gold); font-size: 18px; }
   .news h3 { font-size: 20px; margin-bottom: 4px; }
-  .news p { color: var(--paper-2); font-size: 15px; }
+  .news p { color: var(--paper-2); font-size: var(--text-body); }
 
   @media (max-width: 700px) {
     .sub { display: none; }
     .title { right: 14px; }
     .print { height: 74vh; }
+    .hint { left: auto; right: var(--gutter); transform: none; text-align: right; }
     .news li { grid-template-columns: 1fr; gap: 4px; }
     .poster-layout { grid-template-columns: minmax(0, 1fr); gap: 30px; }
     .poster-copy { padding-top: 0; }
